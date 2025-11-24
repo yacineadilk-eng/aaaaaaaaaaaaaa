@@ -1,0 +1,1255 @@
+﻿
+
+    Documentation - GameStore | Projet jQuery & PHP
+    
+  - 
+
+  - 
+
+                GameStore - Documentation Technique
+
+                USTO-MB
+                2025
+
+** Sommaire **
+
+  -  Introduction jQuery
+            
+  -  Installation
+            
+  -  Fonctionnement
+            
+  -  Fonctionnalités
+            
+  -  Avantages & Inconvénients
+            
+  -  Notre Projet
+            
+  -  PHP & MySQL
+            
+  -  Sessions & Cookies
+            
+  -  Gestion d'erreurs
+            
+  -  Conclusion
+
+========================================
+Projet : Bibliothèque de Jeux Vidéo
+========================================
+
+Application Web avec jQuery & PHP/MySQL
+
+                     USTO-MB - Faculté des Mathématiques et Informatiques
+                     Novembre 2025
+
+---  1. Introduction à jQuery ---
+
+** Qu'est-ce que jQuery ? **
+
+                    jQuery est une bibliothèque JavaScript rapide, légère et riche en fonctionnalités. 
+                    Créée en 2006 par John Resig, jQuery simplifie considérablement la manipulation du DOM (Document Object Model), 
+                    la gestion des événements, les animations et les interactions AJAX.
+
+                     Pourquoi jQuery ?
+
+  - Simplicité : Réduire des lignes de code JavaScript en quelques fonctions simples
+                        
+  - Compatibilité : Fonctionne sur tous les navigateurs modernes
+                        
+  - Productivité : Développer plus rapidement avec moins de code
+                        
+  - Communauté : Large écosystème de plugins et documentation complète
+
+** Historique et Évolution **
+
+                        2006
+                        
+Création de jQuery 1.0 par John Resig
+
+                        2013
+                        
+jQuery 2.0 - Abandon du support IE6/7/8
+
+                        2016
+                        
+jQuery 3.0 - Amélioration des performances
+
+                        2025
+                        
+jQuery 3.6.0 - Version stable actuelle
+
+---  2. Installation de jQuery ---
+
+** Méthodes d'Installation **
+
+                     Méthode 1 : CDN (Content Delivery Network)
+                    
+La méthode la plus simple et rapide :
+
+                            HTML
+                             Copier
+
+<!-- jQuery depuis CDN Google -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- OU depuis CDN Microsoft -->
+<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.6.0.min.js"></script>
+
+                            ✅ Avantages :
+
+  - Rapide à mettre en place
+                                
+  - Mise en cache partagée
+                                
+  - Haute disponibilité
+
+                     Méthode 2 : Téléchargement Local
+
+                            HTML
+                             Copier
+
+<!-- Télécharger depuis jquery.com et inclure localement -->
+<script src="js/jquery-3.6.0.min.js"></script>
+
+                     Méthode 3 : NPM (Node Package Manager)
+
+                            Bash
+                             Copier
+
+npm install jquery
+
+                     Notre Choix : 
+                    Dans ce projet, nous utilisons le CDN pour sa simplicité et ses performances.
+
+---  3. Fonctionnement de jQuery ---
+
+** Principe de Base : $() ou jQuery() **
+
+                    jQuery utilise la fonction $() pour sélectionner et manipuler les éléments HTML. 
+                    Cette fonction est le cœur de jQuery et permet d'accéder au DOM de manière simple et intuitive.
+
+                        JavaScript Vanilla
+
+// Sélectionner un élément
+document.getElementById('myId');
+document.querySelector('.myClass');
+
+// Ajouter un événement
+element.addEventListener('click', function() {
+    console.log('Clicked');
+});
+
+                        jQuery
+
+// Sélectionner un élément
+$('#myId');
+$('.myClass');
+
+// Ajouter un événement
+$('#myId').on('click', function() {
+    console.log('Clicked');
+});
+
+** Structure de Base **
+
+                        JavaScript
+                         Copier
+
+// Document Ready - Attendre que le DOM soit chargé
+$(document).ready(function() {
+    // Tout votre code jQuery ici
+    console.log('jQuery est prêt!');
+});
+
+// Version courte
+$(function() {
+    // Votre code ici
+});
+
+** Chaînage de Méthodes **
+
+jQuery permet de chaîner plusieurs méthodes ensemble :
+
+$('#myElement')
+    .addClass('active')
+    .css('color', 'red')
+    .fadeIn(300)
+    .text('Hello World');
+
+---  4. Fonctionnalités de jQuery ---
+
+** Manipulation du DOM **
+
+Modifier, ajouter ou supprimer des éléments HTML facilement
+
+// Modifier le contenu
+$('#title').text('Nouveau titre');
+$('#content').html('<p>HTML</p>');
+
+// Ajouter des éléments
+$('#list').append('<li>Item</li>');
+$('#container').prepend(element);
+
+// Supprimer
+$('.old').remove();
+
+** Gestion des Événements **
+
+Gérer les interactions utilisateur simplement
+
+// Click
+$('.btn').on('click', function() {
+    alert('Clicked!');
+});
+
+// Hover
+$('.card').hover(
+    function() { $(this).addClass('hover'); },
+    function() { $(this).removeClass('hover'); }
+);
+
+// Submit
+$('#form').on('submit', function(e) {
+    e.preventDefault();
+});
+
+** Requêtes AJAX **
+
+Communication asynchrone avec le serveur
+
+// GET Request
+$.ajax({
+    url: 'api/data.php',
+    method: 'GET',
+    dataType: 'json',
+    success: function(data) {
+        console.log(data);
+    },
+    error: function(err) {
+        console.error(err);
+    }
+});
+
+// POST Request
+$.post('api/save.php', {
+    name: 'John',
+    age: 30
+});
+
+** Animations & Effets **
+
+Créer des animations fluides et attractives
+
+// Fade
+$('#element').fadeIn(500);
+$('#element').fadeOut(300);
+
+// Slide
+$('.menu').slideDown('slow');
+$('.menu').slideUp('fast');
+
+// Animation personnalisée
+$('#box').animate({
+    left: '250px',
+    opacity: 0.5,
+    height: '150px'
+}, 1000);
+
+** Sélecteurs CSS **
+
+Sélectionner des éléments avec la syntaxe CSS
+
+// Par ID, classe, tag
+$('#myId')
+$('.myClass')
+$('div')
+
+// Sélecteurs avancés
+$('input[type="text"]')
+$('li:first-child')
+$('div.active:not(.disabled)')
+$('ul > li')
+
+// Filtres
+$('p').filter('.important')
+$('li').eq(2)
+
+** Traversée du DOM **
+
+Naviguer dans la structure HTML
+
+// Parents et enfants
+$('.child').parent()
+$('.parent').children()
+$('.element').closest('.container')
+
+// Frères et sœurs
+$('.item').next()
+$('.item').prev()
+$('.item').siblings()
+
+// Recherche
+$('.container').find('.item')
+
+---  5. Avantages et Inconvénients ---
+
+**  Avantages **
+
+  - 
+                                Simplicité et Lisibilité
+                                
+Code plus court et plus facile à lire que JavaScript pur
+
+  - 
+                                Compatibilité Cross-Browser
+                                
+Gère automatiquement les différences entre navigateurs
+
+  - 
+                                Grande Communauté
+                                
+Documentation riche, nombreux plugins et support actif
+
+  - 
+                                AJAX Simplifié
+                                
+Requêtes asynchrones faciles à implémenter
+
+  - 
+                                Animations Intégrées
+                                
+Effets visuels sans librairie supplémentaire
+
+  - 
+                                Léger et Rapide
+                                
+Seulement 30KB minifié et compressé
+
+  - 
+                                Chaînage de Méthodes
+                                
+Écrire plusieurs opérations en une ligne
+
+  - 
+                                Open Source
+                                
+Gratuit et libre d'utilisation
+
+**  Inconvénients **
+
+  - 
+                                Performances
+                                
+JavaScript moderne peut être plus rapide pour certaines opérations
+
+  - 
+                                Taille du Fichier
+                                
+Ajoute 30KB à charger (même si c'est léger)
+
+  - 
+                                Dépendance
+                                
+Le projet dépend d'une librairie externe
+
+  - 
+                                Moins Utilisé Aujourd'hui
+                                
+Les frameworks modernes (React, Vue) sont préférés pour les grandes applications
+
+  - 
+                                API Web Modernes
+                                
+JavaScript natif offre maintenant beaucoup de fonctionnalités similaires
+
+** Comparaison : jQuery vs JavaScript Vanilla **
+
+                                Opération
+                                jQuery
+                                JavaScript Vanilla
+
+                                Sélection
+                                $('#id')
+                                document.getElementById('id')
+
+                                Événement Click
+                                $('.btn').on('click', fn)
+                                element.addEventListener('click', fn)
+
+                                AJAX GET
+                                $.get(url, callback)
+                                fetch(url).then(r => r.json())
+
+                                Animation Fade
+                                $('#el').fadeIn()
+                                element.animate({opacity: 1}, 400)
+
+---  6. Notre Projet : GameStore ---
+
+** Présentation du Projet **
+
+                    GameStore est une plateforme web de bibliothèque de jeux vidéo développée avec jQuery, PHP et MySQL. 
+                    L'application permet aux utilisateurs de parcourir un catalogue de jeux, de créer un compte, de gérer une liste de souhaits 
+                    et d'installer des jeux.
+
+                        15+
+                        
+Fichiers
+
+                        20
+                        
+Jeux
+
+                        5
+                        
+Tables MySQL
+
+                        2000+
+                        
+Lignes de Code
+
+** Architecture du Projet **
+
+                        Front-End
+                        
+                            HTML5
+                            CSS3
+                            jQuery 3.6.0
+
+                    ↓
+                    
+                        Back-End
+                        
+                            PHP 8
+                            PDO
+                            Sessions
+
+                    ↓
+                    
+                        Base de Données
+                        
+                            MySQL 8.0
+                            XAMPP
+
+** Utilisation de jQuery dans le Projet **
+
+                         1. Chargement des Jeux (AJAX)
+                        
+Fichier : assets/js/platform.js
+
+                                JavaScript
+                                 Copier
+
+// Charger les jeux depuis l'API PHP
+function loadGames() {
+    $.ajax({
+        url: 'php/api.php',
+        method: 'GET',
+        data: { action: 'get_games' },
+        dataType: 'json',
+        success: function(games) {
+            allGames = games;
+            displayGames(games);
+        },
+        error: function(xhr, status, error) {
+            console.error('Erreur chargement:', error);
+            $('#games-container').html(
+                '<p class="error">Erreur de chargement</p>'
+            );
+        }
+    });
+}
+
+                         2. Filtrage Dynamique
+                        
+Fichier : assets/js/platform.js
+
+                                JavaScript
+                                 Copier
+
+// Filtrer les jeux par catégorie
+$('.category-filter').on('click', function() {
+    const category = $(this).data('category');
+    
+    // Mise à jour visuelle
+    $('.category-filter').removeClass('active');
+    $(this).addClass('active');
+    
+    // Filtrage
+    const filtered = allGames.filter(game => 
+        category === 'all' || game.category === category
+    );
+    
+    displayGames(filtered);
+});
+
+                         3. Animations d'Installation
+                        
+Fichier : assets/js/game-detail.js
+
+                                JavaScript
+                                 Copier
+
+// Animation d'installation de jeu
+$('.install-btn').on('click', function() {
+    const $btn = $(this);
+    const gameId = $btn.data('game-id');
+    
+    // Désactiver le bouton
+    $btn.prop('disabled', true);
+    
+    // Afficher la barre de progression
+    $('.progress-bar').fadeIn(300);
+    
+    // Simuler l'installation (0-100%)
+    let progress = 0;
+    const interval = setInterval(function() {
+        progress += Math.random() * 10;
+        if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            
+            // Installation terminée
+            setTimeout(function() {
+                $('.progress-bar').fadeOut(300);
+                $btn.text('Jouer')
+                    .removeClass('install-btn')
+                    .addClass('play-btn');
+            }, 500);
+        }
+        
+        // Mettre à jour la barre
+        $('.progress-fill').css('width', progress + '%');
+        $('.progress-text').text(Math.floor(progress) + '%');
+    }, 200);
+});
+
+                         4. Wishlist Dynamique
+                        
+Fichier : assets/js/platform.js
+
+                                JavaScript
+                                 Copier
+
+// Ajouter/Retirer de la wishlist
+$('.wishlist-btn').on('click', function(e) {
+    e.stopPropagation();
+    const $btn = $(this);
+    const gameId = $btn.data('game-id');
+    const isInWishlist = $btn.hasClass('in-wishlist');
+    
+    $.ajax({
+        url: 'php/api.php',
+        method: 'POST',
+        data: {
+            action: isInWishlist ? 'remove_from_wishlist' : 'add_to_wishlist',
+            game_id: gameId
+        },
+        dataType: 'json',
+        success: function(response) {
+            if (response.success) {
+                // Animation
+                $btn.toggleClass('in-wishlist');
+                $btn.find('i').toggleClass('fas far');
+                
+                // Notification
+                showNotification(
+                    isInWishlist ? 'Retiré de la wishlist' : 'Ajouté à la wishlist',
+                    'success'
+                );
+            }
+        }
+    });
+});
+
+                         5. Recherche en Temps Réel
+                        
+Fichier : assets/js/platform.js
+
+                                JavaScript
+                                 Copier
+
+// Recherche instantanée avec jQuery
+$('#search-input').on('keyup', function() {
+    const searchTerm = $(this).val().toLowerCase().trim();
+    
+    if (searchTerm === '') {
+        displayGames(allGames);
+        return;
+    }
+    
+    // Filtrer les jeux
+    const results = allGames.filter(game => 
+        game.title.toLowerCase().includes(searchTerm) ||
+        game.developer.toLowerCase().includes(searchTerm) ||
+        game.category.toLowerCase().includes(searchTerm)
+    );
+    
+    // Afficher les résultats
+    displayGames(results);
+    
+    // Message si aucun résultat
+    if (results.length === 0) {
+        $('#games-container').html(`
+            <div class="no-results">
+                <i class="fas fa-search"></i>
+                <p>Aucun jeu trouvé pour "${searchTerm}"</p>
+            </div>
+        `);
+    }
+});
+
+                         6. Gestion du Profil
+                        
+Fichier : assets/js/profile.js
+
+                                JavaScript
+                                 Copier
+
+// Mise à jour du profil utilisateur
+$('#profile-form').on('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        action: 'update_profile',
+        name: $('#name').val(),
+        email: $('#email').val()
+    };
+    
+    // Animation de chargement
+    const $submitBtn = $('.submit-btn');
+    $submitBtn.html('<i class="fas fa-spinner fa-spin"></i> Enregistrement...')
+              .prop('disabled', true);
+    
+    $.ajax({
+        url: 'php/api.php',
+        method: 'POST',
+        data: formData,
+        dataType: 'json',
+        success: function(response) {
+            if (response.success) {
+                // Animation de succès
+                $submitBtn.html('<i class="fas fa-check"></i> Enregistré!')
+                          .addClass('success');
+                
+                // Notification
+                showNotification('Profil mis à jour', 'success');
+                
+                // Réinitialiser après 2s
+                setTimeout(function() {
+                    $submitBtn.html('Enregistrer')
+                              .removeClass('success')
+                              .prop('disabled', false);
+                }, 2000);
+            }
+        },
+        error: function() {
+            $submitBtn.html('Erreur')
+                      .addClass('error')
+                      .prop('disabled', false);
+        }
+    });
+});
+
+** Fonctionnalités Principales **
+
+                            Inscription & Connexion
+                            
+Système d'authentification sécurisé avec sessions PHP et cookies
+
+                            Catalogue de Jeux
+                            
+20 jeux avec images, descriptions, prix et informations détaillées
+
+                            Filtres Dynamiques
+                            
+Filtrage par catégorie (Action, FPS, RPG, Sport, etc.)
+
+                            Recherche en Temps Réel
+                            
+Recherche instantanée par titre, développeur ou catégorie
+
+                            Liste de Souhaits
+                            
+Sauvegarder les jeux préférés pour plus tard
+
+                            Installation Animée
+                            
+Simulation d'installation avec barre de progression
+
+                            Bibliothèque
+                            
+Gestion des jeux installés par l'utilisateur
+
+                            Profil Utilisateur
+                            
+Modifier les informations personnelles et photo
+
+---  7. PHP & MySQL ---
+
+** Architecture Base de Données **
+
+                    Notre application utilise MySQL comme système de gestion de base de données avec PDO (PHP Data Objects) 
+                    pour une communication sécurisée et efficace.
+
+                    Schéma de Base de Données : gamestore_db
+
+                         Table: users
+
+                                    Champ
+                                    Type
+                                    Description
+
+                                    id
+                                    INT PRIMARY KEY AUTO_INCREMENT
+                                    Identifiant unique
+
+                                    name
+                                    VARCHAR(100)
+                                    Nom complet
+
+                                    email
+                                    VARCHAR(100) UNIQUE
+                                    Adresse email
+
+                                    password
+                                    VARCHAR(255)
+                                    Mot de passe hashé (bcrypt)
+
+                                    role
+                                    ENUM('user','admin')
+                                    Rôle utilisateur
+
+                                    photo
+                                    VARCHAR(255)
+                                    Chemin photo de profil
+
+                                    remember_token
+                                    VARCHAR(100)
+                                    Token de session persistante
+
+                                    created_at
+                                    TIMESTAMP
+                                    Date de création
+
+                         Table: games
+
+                                    Champ
+                                    Type
+                                    Description
+
+                                    id
+                                    INT PRIMARY KEY AUTO_INCREMENT
+                                    Identifiant unique
+
+                                    title
+                                    VARCHAR(200)
+                                    Titre du jeu
+
+                                    description
+                                    TEXT
+                                    Description détaillée
+
+                                    category
+                                    VARCHAR(50)
+                                    Catégorie (FPS, RPG, etc.)
+
+                                    price
+                                    DECIMAL(10,2)
+                                    Prix en DZD
+
+                                    image
+                                    VARCHAR(255)
+                                    URL image de couverture
+
+                                    developer
+                                    VARCHAR(100)
+                                    Studio développeur
+
+                                    rating
+                                    DECIMAL(3,1)
+                                    Note (0-5 étoiles)
+
+                         Tables Relationnelles
+
+  - user_games : Jeux installés (user_id, game_id, installed_at)
+                            
+  - wishlist : Liste de souhaits (user_id, game_id, added_at)
+                            
+  - cart : Panier d'achat (user_id, game_id, added_at)
+
+** Connexion à la Base de Données **
+
+Fichier : php/config/database.php
+
+                        PHP
+                         Copier
+
+<?php
+// Configuration de la base de données
+define('DB_HOST', '127.0.0.1');
+define('DB_PORT', '3307');
+define('DB_NAME', 'gamestore_db');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+
+// Fonction de connexion avec PDO
+function getDbConnection() {
+    static $pdo = null;
+    
+    if ($pdo === null) {
+        try {
+            $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . 
+                   ";dbname=" . DB_NAME . ";charset=utf8mb4";
+            
+            $options = [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false
+            ];
+            
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+        } catch (PDOException $e) {
+            error_log("Erreur de connexion : " . $e->getMessage());
+            throw new Exception("Impossible de se connecter à la base de données");
+        }
+    }
+    
+    return $pdo;
+}
+?>
+
+** Exemple d'API PHP **
+
+Fichier : php/api.php
+
+                        PHP
+                         Copier
+
+<?php
+require_once 'config/database.php';
+require_once 'auth/auth.php';
+
+header('Content-Type: application/json');
+
+$action = $_REQUEST['action'] ?? '';
+
+try {
+    $pdo = getDbConnection();
+    
+    switch ($action) {
+        case 'get_games':
+            // Récupérer tous les jeux
+            $stmt = $pdo->query("SELECT * FROM games ORDER BY popularity DESC");
+            $games = $stmt->fetchAll();
+            echo json_encode($games);
+            break;
+            
+        case 'add_to_wishlist':
+            // Ajouter à la wishlist
+            $userId = $_SESSION['user_id'] ?? null;
+            $gameId = $_POST['game_id'] ?? null;
+            
+            if (!$userId) {
+                throw new Exception("Non authentifié");
+            }
+            
+            $stmt = $pdo->prepare("
+                INSERT INTO wishlist (user_id, game_id, added_at) 
+                VALUES (?, ?, NOW())
+                ON DUPLICATE KEY UPDATE added_at = NOW()
+            ");
+            $stmt->execute([$userId, $gameId]);
+            
+            echo json_encode(['success' => true]);
+            break;
+            
+        case 'install_game':
+            // Installer un jeu
+            $userId = $_SESSION['user_id'] ?? null;
+            $gameId = $_POST['game_id'] ?? null;
+            
+            $stmt = $pdo->prepare("
+                INSERT INTO user_games (user_id, game_id, installed_at) 
+                VALUES (?, ?, NOW())
+            ");
+            $stmt->execute([$userId, $gameId]);
+            
+            echo json_encode(['success' => true]);
+            break;
+            
+        default:
+            throw new Exception("Action invalide");
+    }
+    
+} catch (Exception $e) {
+    http_response_code(400);
+    echo json_encode(['error' => $e->getMessage()]);
+}
+?>
+
+---  8. Sessions et Cookies ---
+
+** Gestion des Sessions PHP **
+
+                    Les sessions permettent de conserver les données utilisateur entre les différentes pages. 
+                    Notre application utilise les sessions pour l'authentification et la persistance des données.
+
+                     Sessions vs Cookies
+
+                            Sessions
+
+  - Stockées côté serveur
+                                
+  - Plus sécurisées
+                                
+  - Durée limitée
+                                
+  - Accès via $_SESSION
+
+                            Cookies
+
+  - Stockés côté client
+                                
+  - Persistants (configurable)
+                                
+  - Limités en taille (4KB)
+                                
+  - Accès via $_COOKIE
+
+** Configuration des Sessions **
+
+Fichier : php/auth/auth.php
+
+                        PHP
+                         Copier
+
+<?php
+// Configuration des sessions (avant session_start())
+ini_set('session.gc_maxlifetime', 2592000); // 30 jours
+ini_set('session.cookie_lifetime', 2592000);
+ini_set('session.cookie_httponly', 1); // Protection XSS
+ini_set('session.cookie_samesite', 'Lax'); // Protection CSRF
+ini_set('session.use_strict_mode', 1);
+
+session_start();
+?>
+
+** Système d'Authentification **
+
+                        PHP
+                         Copier
+
+<?php
+function loginUser($email, $password) {
+    $pdo = getDbConnection();
+    
+    // Récupérer l'utilisateur
+    $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt->execute([$email]);
+    $user = $stmt->fetch();
+    
+    if (!$user || !password_verify($password, $user['password'])) {
+        throw new Exception("Email ou mot de passe incorrect");
+    }
+    
+    // Créer la session
+    $_SESSION['user_id'] = $user['id'];
+    $_SESSION['user_name'] = $user['name'];
+    $_SESSION['user_email'] = $user['email'];
+    $_SESSION['user_role'] = $user['role'];
+    
+    // Créer un token de remember-me
+    $token = bin2hex(random_bytes(32)); // 64 caractères
+    
+    // Sauvegarder le token en base
+    $stmt = $pdo->prepare("UPDATE users SET remember_token = ? WHERE id = ?");
+    $stmt->execute([$token, $user['id']]);
+    
+    // Créer les cookies (30 jours)
+    setcookie('remember_token', $token, time() + 2592000, '/', '', false, true);
+    setcookie('user_id', $user['id'], time() + 2592000, '/', '', false, true);
+    
+    return true;
+}
+
+function isLoggedIn() {
+    // Vérifier la session
+    if (isset($_SESSION['user_id'])) {
+        return true;
+    }
+    
+    // Vérifier les cookies
+    if (isset($_COOKIE['user_id']) && isset($_COOKIE['remember_token'])) {
+        $pdo = getDbConnection();
+        
+        $stmt = $pdo->prepare("
+            SELECT * FROM users 
+            WHERE id = ? AND remember_token = ?
+        ");
+        $stmt->execute([$_COOKIE['user_id'], $_COOKIE['remember_token']]);
+        $user = $stmt->fetch();
+        
+        if ($user) {
+            // Restaurer la session
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_name'] = $user['name'];
+            $_SESSION['user_email'] = $user['email'];
+            $_SESSION['user_role'] = $user['role'];
+            return true;
+        }
+    }
+    
+    return false;
+}
+
+function logout() {
+    // Détruire la session
+    session_destroy();
+    
+    // Supprimer les cookies
+    setcookie('remember_token', '', time() - 3600, '/');
+    setcookie('user_id', '', time() - 3600, '/');
+}
+?>
+
+** Avantages de Notre Système **
+
+                        Sécurité
+                        
+Tokens cryptés, httponly cookies, protection XSS/CSRF
+
+                        Persistance
+                        
+Sessions de 30 jours avec reconnexion automatique
+
+                        Fiabilité
+                        
+Stockage MySQL permanent (pas de perte de données)
+
+---  9. Gestion des Erreurs ---
+
+** Gestion d'Erreurs en PHP **
+
+                    Une bonne gestion des erreurs est cruciale pour le débogage et la sécurité de l'application.
+
+** Try/Catch en PHP **
+
+Fichier : php/errors/error_handler.php
+
+                        PHP
+                         Copier
+
+<?php
+// Gestionnaire d'erreurs personnalisé
+function handleError($errno, $errstr, $errfile, $errline) {
+    $errorTypes = [
+        E_ERROR => 'Error',
+        E_WARNING => 'Warning',
+        E_NOTICE => 'Notice',
+        E_USER_ERROR => 'User Error',
+        E_USER_WARNING => 'User Warning',
+        E_USER_NOTICE => 'User Notice'
+    ];
+    
+    $type = $errorTypes[$errno] ?? 'Unknown Error';
+    
+    error_log("[$type] $errstr in $errfile on line $errline");
+    
+    // En production, afficher un message générique
+    if (!ini_get('display_errors')) {
+        echo json_encode([
+            'error' => 'Une erreur est survenue. Veuillez réessayer.'
+        ]);
+        exit;
+    }
+}
+
+// Gestionnaire d'exceptions
+function handleException($exception) {
+    error_log("Exception: " . $exception->getMessage());
+    
+    http_response_code(500);
+    echo json_encode([
+        'error' => $exception->getMessage(),
+        'file' => $exception->getFile(),
+        'line' => $exception->getLine()
+    ]);
+}
+
+// Enregistrer les gestionnaires
+set_error_handler('handleError');
+set_exception_handler('handleException');
+?>
+
+** Utilisation de Try/Catch **
+
+                        PHP
+                         Copier
+
+<?php
+try {
+    // Tenter une opération
+    $pdo = getDbConnection();
+    
+    $stmt = $pdo->prepare("SELECT * FROM games WHERE id = ?");
+    $stmt->execute([$gameId]);
+    $game = $stmt->fetch();
+    
+    if (!$game) {
+        throw new Exception("Jeu non trouvé");
+    }
+    
+    echo json_encode($game);
+    
+} catch (PDOException $e) {
+    // Erreur de base de données
+    error_log("DB Error: " . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['error' => 'Erreur de base de données']);
+    
+} catch (Exception $e) {
+    // Autres erreurs
+    http_response_code(400);
+    echo json_encode(['error' => $e->getMessage()]);
+    
+} finally {
+    // Toujours exécuté (optionnel)
+    $stmt = null;
+    $pdo = null;
+}
+?>
+
+** Gestion d'Erreurs avec jQuery **
+
+                        JavaScript
+                         Copier
+
+// Gestion d'erreurs AJAX
+$.ajax({
+    url: 'php/api.php',
+    method: 'POST',
+    data: { action: 'get_game', id: 123 },
+    dataType: 'json'
+})
+.done(function(data) {
+    // Succès
+    console.log('Succès:', data);
+})
+.fail(function(xhr, status, error) {
+    // Erreur
+    console.error('Erreur AJAX:', {
+        status: xhr.status,
+        statusText: xhr.statusText,
+        error: error,
+        response: xhr.responseText
+    });
+    
+    // Afficher un message à l'utilisateur
+    showNotification('Une erreur est survenue', 'error');
+})
+.always(function() {
+    // Toujours exécuté
+    console.log('Requête terminée');
+});
+
+** PHP 5+ : Throwable **
+
+                    Depuis PHP 7, l'interface Throwable permet de capturer à la fois les 
+                    Exception et les Error.
+
+                        PHP
+                         Copier
+
+<?php
+try {
+    // Code qui peut lever une exception ou une erreur
+    $result = 10 / 0; // Division par zéro (Error)
+    
+} catch (DivisionByZeroError $e) {
+    // Erreur spécifique
+    echo "Division par zéro détectée";
+    
+} catch (Throwable $e) {
+    // Capture TOUT (Exception + Error)
+    echo "Erreur: " . $e->getMessage();
+}
+?>
+
+---  10. Conclusion ---
+
+** Résumé du Projet **
+
+                    Ce projet de bibliothèque de jeux vidéo a permis de mettre en pratique 
+                    les concepts fondamentaux du développement web moderne en utilisant jQuery 
+                    pour le front-end et PHP/MySQL pour le back-end.
+
+                     Compétences Acquises
+
+                            Manipulation du DOM avec jQuery
+
+                            Requêtes AJAX asynchrones
+
+                            Animations et effets visuels
+
+                            Gestion d'événements utilisateur
+
+                            Authentification sécurisée (PHP)
+
+                            Base de données relationnelle (MySQL)
+
+                            Sessions et cookies
+
+                            Gestion d'erreurs (try/catch)
+
+** Points Forts du Projet **
+
+                        Performance
+                        
+Chargement rapide avec AJAX et mise en cache efficace
+
+                        Sécurité
+                        
+Mots de passe hashés, requêtes préparées, tokens sécurisés
+
+                        UX/UI
+                        
+Interface responsive et animations fluides
+
+                        Code Propre
+                        
+Architecture modulaire et maintenable
+
+** Technologies Utilisées **
+
+                        Front-End
+                        
+                            HTML5
+                            CSS3
+                            jQuery 3.6.0
+                            Font Awesome
+
+                        Back-End
+                        
+                            PHP 8
+                            MySQL 8.0
+                            PDO
+                            XAMPP
+
+                     Note Finale
+
+                        Ce projet démontre l'efficacité de jQuery pour créer des applications web 
+                        interactives et dynamiques. Bien que les frameworks modernes comme React ou Vue.js soient 
+                        de plus en plus populaires, jQuery reste un excellent outil pour comprendre les fondamentaux 
+                        de la manipulation DOM et des interactions client-serveur.
+
+                        L'intégration avec PHP et MySQL permet de créer une 
+                        application complète, sécurisée et performante, prête pour un déploiement en production.
+
+Université des Sciences et de la Technologie d'Oran Mohamed Boudiaf
+
+Faculté des Mathématiques et Informatiques
+
+Projet 4 - Novembre 2025
+
+
